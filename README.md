@@ -171,3 +171,5 @@ By completing the full project, students will be able to:
 - Write unit tests, BDD scenarios, and follow TDD.
 - Use linters, formatters, and CI tools to ensure software quality.
 - Apply SQA principles across the full SDLC.
+
+CI pipeline setup and validation.
