@@ -1,17 +1,23 @@
+
+import json
 import os
 from dotenv import load_dotenv
 from google import genai
-import json
 
 load_dotenv()
 
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
-
-client = genai.Client(api_key=GEMINI_API_KEY)
-
 
 def summarize_logs(processed_logs):
+
+    api_key = os.getenv("GEMINI_API_KEY")
+
+    if not api_key:
+        raise ValueError("GEMINI_API_KEY is missing. Check your .env file.")
+
+    client = genai.Client(api_key=api_key)
+
     processed_logs = json.dumps(processed_logs, indent=2)
+
     prompt = f"""
     You are a CI/CD log analysis assistant.
 
