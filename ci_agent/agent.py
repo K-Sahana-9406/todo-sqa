@@ -1,4 +1,3 @@
-
 import json
 import os
 from dotenv import load_dotenv
@@ -37,8 +36,7 @@ def summarize_logs(processed_logs):
     """
 
     response = client.models.generate_content(
-        model="gemini-3.5-flash-lite",
-        contents=prompt
+        model="gemini-3.5-flash-lite", contents=prompt
     )
 
     return response.text

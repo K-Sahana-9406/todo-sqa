@@ -1,4 +1,3 @@
-
 import os
 import requests
 from dotenv import load_dotenv
@@ -17,7 +16,7 @@ url = f"https://api.github.com/repos/{OWNER}/{REPO}/actions/runs/{RUN_ID}/jobs"
 headers = {
     "Accept": "application/vnd.github+json",
     "Authorization": f"Bearer {GITHUB_TOKEN}",
-    "X-GitHub-Api-Version": "2022-11-28"
+    "X-GitHub-Api-Version": "2022-11-28",
 }
 
 # Send request to GitHub

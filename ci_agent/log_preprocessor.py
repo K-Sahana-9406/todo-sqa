@@ -2,11 +2,13 @@ from pathlib import Path
 import re
 import json
 
+
 def read_log_file(file_path):
     log_path = Path(file_path)
     with log_path.open("r", encoding="utf-8", errors="replace") as file:
         lines = file.readlines()
     return lines
+
 
 def clean_log_line(line):
     # Remove BOM
@@ -17,6 +19,7 @@ def clean_log_line(line):
     line = re.sub(ansi_pattern, "", line)
     return line.strip()
 
+
 def remove_group_markers(lines):
     cleaned_lines = []
     for line in lines:
@@ -24,6 +27,7 @@ def remove_group_markers(lines):
             continue
         cleaned_lines.append(line)
     return cleaned_lines
+
 
 def classify_log_line(line):
     lower_line = line.lower()
@@ -37,6 +41,7 @@ def classify_log_line(line):
     else:
         return "INFO"
 
+
 def extract_log_details(line):
     import re
 
@@ -46,24 +51,15 @@ def extract_log_details(line):
     if match:
         return {
             "timestamp": match.group(1),
-            "message": re.sub(
-            r"##\[(?:warning|error)\]",
-            "",
-            match.group(2)
-            ).strip()
+            "message": re.sub(r"##\[(?:warning|error)\]", "", match.group(2)).strip(),
         }
 
-    return {
-        "timestamp": None,
-        "message": line
-    }
+    return {"timestamp": None, "message": line}
+
 
 def preprocess_log_file(file_path):
     raw_lines = read_log_file(file_path)
-    cleaned_lines = [
-        clean_log_line(line)
-        for line in raw_lines
-    ]
+    cleaned_lines = [clean_log_line(line) for line in raw_lines]
     filtered_lines = remove_group_markers(cleaned_lines)
     structured_logs = []
     for line in filtered_lines:
@@ -71,10 +67,11 @@ def preprocess_log_file(file_path):
         log_entry = {
             "timestamp": details["timestamp"],
             "level": classify_log_line(line),
-            "message": details["message"]
+            "message": details["message"],
         }
         structured_logs.append(log_entry)
     return structured_logs
+
 
 def save_structured_logs(logs, output_path):
     output_file = Path(output_path)

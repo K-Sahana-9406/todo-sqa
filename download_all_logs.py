@@ -1,4 +1,3 @@
-
 import os
 import requests
 from pathlib import Path
@@ -15,14 +14,11 @@ RUN_ID = "52742371623"
 headers = {
     "Accept": "application/vnd.github+json",
     "Authorization": f"Bearer {GITHUB_TOKEN}",
-    "X-GitHub-Api-Version": "2022-11-28"
+    "X-GitHub-Api-Version": "2022-11-28",
 }
 
 # Step 1: Get all jobs belonging to this workflow run
-jobs_url = (
-    f"https://api.github.com/repos/{OWNER}/{REPO}"
-    f"/actions/runs/{RUN_ID}/jobs"
-)
+jobs_url = f"https://api.github.com/repos/{OWNER}/{REPO}" f"/actions/runs/{RUN_ID}/jobs"
 
 response = requests.get(jobs_url, headers=headers, timeout=30)
 response.raise_for_status()
@@ -42,25 +38,17 @@ for job in jobs:
     print(f"Downloading logs for: {job_name}")
 
     logs_url = (
-        f"https://api.github.com/repos/{OWNER}/{REPO}"
-        f"/actions/jobs/{job_id}/logs"
+        f"https://api.github.com/repos/{OWNER}/{REPO}" f"/actions/jobs/{job_id}/logs"
     )
 
-    log_response = requests.get(
-        logs_url,
-        headers=headers,
-        timeout=60
-    )
+    log_response = requests.get(logs_url, headers=headers, timeout=60)
 
     log_response.raise_for_status()
 
     # Save logs as plain-text file
     log_file = log_folder / f"job_{job_id}.txt"
 
-    log_file.write_text(
-        log_response.text,
-        encoding="utf-8"
-    )
+    log_file.write_text(log_response.text, encoding="utf-8")
 
     print(f"Saved: {log_file}")
 

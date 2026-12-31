@@ -1,8 +1,8 @@
-
 import os
 import requests
 from dotenv import load_dotenv
 from pathlib import Path
+
 load_dotenv()
 
 GITHUB_TOKEN = os.getenv("GITHUB_TOKEN")
@@ -17,7 +17,7 @@ def get_workflow_run(run_id):
     headers = {
         "Accept": "application/vnd.github+json",
         "Authorization": f"Bearer {GITHUB_TOKEN}",
-        "X-GitHub-Api-Version": "2022-11-28"
+        "X-GitHub-Api-Version": "2022-11-28",
     }
 
     response = requests.get(url, headers=headers, timeout=30)
@@ -34,7 +34,7 @@ def get_workflow_jobs(run_id):
     headers = {
         "Accept": "application/vnd.github+json",
         "Authorization": f"Bearer {GITHUB_TOKEN}",
-        "X-GitHub-Api-Version": "2022-11-28"
+        "X-GitHub-Api-Version": "2022-11-28",
     }
 
     response = requests.get(url, headers=headers, timeout=30)
@@ -43,6 +43,7 @@ def get_workflow_jobs(run_id):
 
     return response.json()["jobs"]
 
+
 def download_job_logs(job_id):
 
     url = f"https://api.github.com/repos/{OWNER}/{REPO}/actions/jobs/{job_id}/logs"
@@ -50,7 +51,7 @@ def download_job_logs(job_id):
     headers = {
         "Accept": "application/vnd.github+json",
         "Authorization": f"Bearer {GITHUB_TOKEN}",
-        "X-GitHub-Api-Version": "2022-11-28"
+        "X-GitHub-Api-Version": "2022-11-28",
     }
 
     response = requests.get(url, headers=headers, timeout=60)

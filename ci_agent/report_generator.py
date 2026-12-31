@@ -10,7 +10,7 @@ def save_report(run_id, run_data, jobs, summaries):
         "workflow_status": run_data["status"],
         "workflow_conclusion": run_data["conclusion"],
         "total_jobs": len(jobs),
-        "job_summaries": summaries
+        "job_summaries": summaries,
     }
 
     report_folder = Path("reports") / str(run_id)

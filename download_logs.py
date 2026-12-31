@@ -1,4 +1,3 @@
-
 import os
 import requests
 from pathlib import Path
@@ -17,7 +16,7 @@ url = f"https://api.github.com/repos/{OWNER}/{REPO}/actions/jobs/{JOB_ID}/logs"
 headers = {
     "Accept": "application/vnd.github+json",
     "Authorization": f"Bearer {GITHUB_TOKEN}",
-    "X-GitHub-Api-Version": "2022-11-28"
+    "X-GitHub-Api-Version": "2022-11-28",
 }
 
 response = requests.get(url, headers=headers, timeout=60)

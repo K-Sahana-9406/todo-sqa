@@ -1,15 +1,8 @@
 from fastapi import FastAPI, Request
 import json
-from ci_agent.github_api import (
-    get_workflow_run,
-    get_workflow_jobs,
-    download_job_logs
-)
+from ci_agent.github_api import get_workflow_run, get_workflow_jobs, download_job_logs
 
-from ci_agent.log_preprocessor import (
-    preprocess_log_file,
-    save_structured_logs
-)
+from ci_agent.log_preprocessor import preprocess_log_file, save_structured_logs
 
 from ci_agent.agent import summarize_logs
 from ci_agent.report_generator import save_report
@@ -20,8 +13,6 @@ app = FastAPI()
 @app.get("/")
 def home():
     return {"message": "CI Log Analysis Agent is running!"}
-
-
 
 
 @app.post("/webhook")
@@ -38,10 +29,7 @@ async def github_webhook(request: Request):
     action = payload.get("action")
 
     if action != "completed":
-        return {
-            "message": "Ignoring workflow event",
-            "action": action
-        }
+        return {"message": "Ignoring workflow event", "action": action}
 
     # Extract workflow Run ID
     run_id = payload["workflow_run"]["id"]
@@ -60,7 +48,7 @@ async def github_webhook(request: Request):
     print("Total Jobs:", len(jobs))
     summaries = []
     # Download logs for each job
-# Download and preprocess logs for each job
+    # Download and preprocess logs for each job
     for job in jobs:
         job_id = job["id"]
 
@@ -75,27 +63,21 @@ async def github_webhook(request: Request):
         summary = summarize_logs(processed_logs)
         print("\nGemini Summary:")
         print(summary)
-        summaries.append({
-            "job_id": job_id,
-            "job_name": job["name"],
-            "job_conclusion": job["conclusion"],
-            "summary": summary
-        })
+        summaries.append(
+            {
+                "job_id": job_id,
+                "job_name": job["name"],
+                "job_conclusion": job["conclusion"],
+                "summary": summary,
+            }
+        )
         # Save structured JSON
         output_path = f"ci_logs/processed/job_{job_id}.json"
-        processed_file = save_structured_logs(
-            processed_logs,
-            output_path
-        )
+        processed_file = save_structured_logs(processed_logs, output_path)
 
         print("Processed log saved:", processed_file)
     # Save final workflow report
-    report_file = save_report(
-        run_id,
-        run_data,
-        jobs,
-        summaries
-    )
+    report_file = save_report(run_id, run_data, jobs, summaries)
 
     print("Final report saved:", report_file)
     return {
@@ -103,5 +85,5 @@ async def github_webhook(request: Request):
         "run_id": run_id,
         "workflow_name": run_data["name"],
         "status": run_data["status"],
-        "conclusion": run_data["conclusion"]
+        "conclusion": run_data["conclusion"],
     }
